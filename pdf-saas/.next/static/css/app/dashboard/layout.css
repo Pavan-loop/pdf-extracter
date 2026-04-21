@@ -1,0 +1,169 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./components/layout/Sidebar.module.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+.Sidebar_sidebar__GEAVZ {
+  width: 220px;
+  min-height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.Sidebar_brand__nnDAL {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.Sidebar_brandMark___gAMA { color: var(--accent); font-size: 16px; }
+
+.Sidebar_brandName__XnvzK {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.Sidebar_nav__baJ9Z { flex: 1 1; padding: 24px 12px; display: flex; flex-direction: column; gap: 4px; }
+
+.Sidebar_navSection__lsKac { display: flex; flex-direction: column; gap: 2px; }
+
+.Sidebar_navLabel__J6LcR {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.Sidebar_navItem__JG9En {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+
+.Sidebar_navItem__JG9En:hover { background: var(--surface-2); color: var(--text); }
+
+.Sidebar_navItem__JG9En.Sidebar_active__pOvXb {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.Sidebar_navIcon__FrmEK {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.Sidebar_activeDot__Zvgw5 {
+  margin-left: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.Sidebar_footer__VjrZW {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Sidebar_userInfo__gQLGP {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1;
+  min-width: 0;
+}
+
+.Sidebar_avatar__Lpzm8 {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.Sidebar_userDetails__n89WQ {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.Sidebar_userEmail__Vx7rk {
+  font-size: 11px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Sidebar_userRole__M2d72 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.Sidebar_logoutBtn__336Rn {
+  color: var(--text-dim);
+  font-size: 16px;
+  padding: 4px;
+  border-radius: var(--radius);
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.Sidebar_logoutBtn__336Rn:hover {
+  color: var(--red);
+  background: var(--red-dim);
+}
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./app/dashboard/dashboard.layout.module.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************/
+.dashboard_layout_shell__1_mcl { display: flex; min-height: 100vh; background: var(--bg); }
+.dashboard_layout_main__i1wIz { margin-left: 220px; flex: 1 1; min-height: 100vh; }
+.dashboard_layout_loader__hH_9J {
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; background: var(--bg);
+}
+.dashboard_layout_loaderDot__ZVzdN {
+  width: 32px; height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: dashboard_layout_spin__Wn_y5 0.6s linear infinite;
+}
+

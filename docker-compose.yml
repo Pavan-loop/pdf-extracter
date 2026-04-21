@@ -1,0 +1,133 @@
+version: '3.8'
+
+services:
+
+  # ── PostgreSQL ────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_USER: madara
+      POSTGRES_PASSWORD: madara
+      POSTGRES_DB: pdf_automation
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U madara -d pdf_automation"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Zookeeper (required by Kafka) ─────────────────────────
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  # ── Kafka ─────────────────────────────────────────────────
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  # ── Spring Boot Backend ───────────────────────────────────
+  backend:
+    build:
+      context: ./springboot-final
+      dockerfile: Dockerfile
+    container_name: backend
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/hello || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 5
+    environment:
+      - DB_HOST=postgres
+      - DB_USERNAME=madara
+      - DB_PASSWORD=madara
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - JWT_EXPIRATION=${JWT_EXPIRATION}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - UPLOAD_PATH=/app/uploads/
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - OAUTH2_REDIRECT_URI=${OAUTH2_REDIRECT_URI}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  # ── Python Worker ─────────────────────────────────────────
+  worker:
+    build:
+      context: ./python-worker
+      dockerfile: Dockerfile
+    container_name: python-worker
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - KAFKA_CONSUMER_TOPIC=pdf-topic
+      - KAFKA_PRODUCER_TOPIC=pdf-response
+      - KAFKA_GROUP_ID=python-pdf-group
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - kafka
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  # ── NextJS Frontend ───────────────────────────────────────
+  frontend:
+    build:
+      context: ./pdf-saas
+      dockerfile: Dockerfile
+      args:
+      - BACKEND_URL=http://backend:8080
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:8080
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:8080
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  uploads:
+    # shared between backend and worker
+
+networks:
+  app-net:
+    driver: bridge

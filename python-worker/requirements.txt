@@ -1,0 +1,4 @@
+confluent-kafka==2.6.1
+openai
+PyMuPDF
+python-dotenv==1.0.1
